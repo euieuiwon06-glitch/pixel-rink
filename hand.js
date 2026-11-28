@@ -13,7 +13,6 @@ const LOST_MS = 400;      // 손이 이 시간 넘게 안 보이면 궤적 초�
 const ASPECT = 4 / 3;     // 정규화 좌표 x 를 실제 비율로(카메라 4:3)
 const hands = new Map();
 let nextId = 1, lastIds = [];
-const ringV = document.getElementById("ringv");
 
 // 궤적이 얼마나 돌았나(0~1 = 원 인식까지 진행도). 왕복선·작은 떨림은 0.
 function turnProgress(trail, palm) {
@@ -69,7 +68,6 @@ function process(list, now) {
   }
   for (const [k, h] of hands) if (!seen.has(k) && now - h.seen > LOST_MS) hands.delete(k);
   lastIds = ids;
-  if (ringV) ringV.setAttribute("stroke-dasharray", `${(best * 100.5).toFixed(1)} 101`);
 }
 window.__hand = { process, turnProgress, hands };
 
